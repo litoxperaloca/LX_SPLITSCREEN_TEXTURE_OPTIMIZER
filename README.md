@@ -2,6 +2,23 @@
 
 `Project Zomboid B42.23+` · `v0.1.0` · `CC0`
 
+![LX Split-Screen Texture Optimizer](42/poster.png)
+
+[English](#english) · [Español](#español)
+
+## English
+
+Fewer stutters while textures load, and less video memory, made for two players on one PC. People, clothes, objects and vehicles use textures of at most 256 px.
+
+- The game shrinks textures on its main thread, up to 16 in one frame, and both halves of the screen freeze. This does it on the threads that read the files. With 400 textures requested at once, the main thread went from about 3.3 s of CPU to almost none.
+- The game darkens see-through parts when it shrinks a texture. This keeps their color.
+- It follows the marks the game itself puts on each texture, so it works with any mod. If a game update changes something it needs, the game shrinks the textures as usual.
+- One option, usable with a controller: **Options → Mods → LX Texture Optimizer → Limit textures to 256 px**. Restart to apply.
+
+It does not raise FPS in a fight with many zombies. It needs [ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853), which asks for permission the first time. Based on the idea of [Texture Optimizer 256](https://steamcommunity.com/sharedfiles/filedetails/?id=3864246296) by FearZel; it uses none of its code, and only one of the two should be enabled. Tested outside the game only, so far.
+
+## Español
+
 Menos memoria de video y menos tirones al cargar texturas, pensado para dos jugadores en la misma PC. Personas, ropa, objetos y vehículos usan texturas de 256 px como máximo. Necesita [ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853), que pide permiso la primera vez que se abre el juego.
 
 Parte de la idea de [Texture Optimizer 256](https://steamcommunity.com/sharedfiles/filedetails/?id=3864246296), de FearZel. No usa nada de su código ni lo necesita: conviene dejar activo solo uno de los dos. Si están los dos, funcionan, pero el original sigue limitando a 256 aunque se apague la opción de este.
