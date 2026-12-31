@@ -1,0 +1,47 @@
+version=1
+id=
+title=LX Split-Screen Texture Optimizer [B42]
+description=[h1]LX Split-Screen Texture Optimizer[/h1]
+description=Fewer stutters while textures load, and less video memory, for modest PCs in Project Zomboid Build 42 (B42). Made for splitscreen / split screen / local couch co-op, and it works the same in single player.
+description=[list]
+description=[*][b]No more freezing while textures shrink[/b] - The game shrinks the textures of people, clothes, objects and vehicles on its main thread, and that freezes both halves of the screen. This does it on the threads that read the files.
+description=[*][b]At most 256 px[/b] - For people, clothes, objects and vehicles. The interface, the map and the newspapers are not touched.
+description=[*][b]See-through parts keep their color[/b] - The game darkens mesh, stockings and dirt when it shrinks a texture. Fixed.
+description=[*][b]Works with any mod[/b] - It follows the marks the game itself puts on each texture. No list of names.
+description=[*][b]Nothing runs per frame[/b] - Only when a texture is loaded.
+description=[*][b]One option, usable with a controller[/b] - Options - Mods: turn off the 256 px limit and use the sizes you chose in the game. The stutter fix stays on.
+description=[/list]
+description=[b]What it does not do:[/b] it does not raise your FPS in a fight with many zombies. It removes the stutter when a new vehicle or outfit shows up.
+description=[b]Requires:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853]ZombieBuddy[/url]. On first launch it asks you to approve this mod's JAR. That is normal.
+description=[b]Credits:[/b] based on the idea of [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3864246296]Texture Optimizer 256[/url] by FearZel. It uses none of its code and does not need it: enable only one of the two.
+description=[b]First version.[/b] Compared pixel by pixel with the game's own result on 400 textures, outside the game. If something looks wrong, leave a comment.
+description=[b]License:[/b] CC0 1.0 - public domain. [b]Details:[/b] [url=https://github.com/litoxperaloca/LX_SPLITSCREEN_TEXTURE_OPTIMIZER]GitHub[/url]
+description=
+description=[hr][/hr]
+description=[h1]Español[/h1]
+description=Menos tirones al cargar texturas, y menos memoria de video, para PCs modestas en Project Zomboid Build 42 (B42). Pensado para pantalla dividida (splitscreen, coop local de sillón), y funciona igual para un solo jugador.
+description=[list]
+description=[*][b]Achicar texturas ya no congela el juego[/b] - El juego achica las texturas de personas, ropa, objetos y vehículos en su hilo principal, y eso congela las dos mitades de la pantalla. Acá se hace en los hilos que leen los archivos.
+description=[*][b]256 px como máximo[/b] - En personas, ropa, objetos y vehículos. La interfaz, el mapa y los periódicos no se tocan.
+description=[*][b]Lo semitransparente conserva su color[/b] - El juego oscurece mallas, medias y suciedad al achicar una textura. Corregido.
+description=[*][b]Sirve con cualquier mod[/b] - Sigue las marcas que el propio juego pone en cada textura. Sin lista de nombres.
+description=[*][b]No corre nada por cuadro[/b] - Solo cuando se carga una textura.
+description=[*][b]Una sola opción, que se maneja con mando[/b] - Opciones - Mods: apagar el tope de 256 px y usar los tamaños que elegiste en el juego. El arreglo de los tirones sigue activo.
+description=[/list]
+description=[b]Qué no hace:[/b] no sube los FPS en una pelea con muchos zombis. Saca el tirón cuando aparece un vehículo o una ropa nueva.
+description=[b]Requiere:[/b] ZombieBuddy. La primera vez te pide aprobar el JAR de este mod. Es normal.
+description=[b]Créditos:[/b] parte de la idea de Texture Optimizer 256, de FearZel. No usa nada de su código ni lo necesita: activá solo uno de los dos.
+description=[b]Primera versión.[/b] Comparada píxel por píxel con lo que hace el juego en 400 texturas, fuera del juego. Si algo se ve mal, dejá un comentario.
+description=
+description=[hr][/hr]
+description=[h1]Русский[/h1]
+description=Меньше подтормаживаний при загрузке текстур и меньше видеопамяти для скромных ПК в Project Zomboid Build 42 (B42). Сделано для разделённого экрана, в одиночной игре работает так же.
+description=[list]
+description=[*]Игра уменьшает текстуры людей, одежды, предметов и транспорта в главном потоке, и обе половины экрана замирают. Здесь это делают потоки, читающие файлы.
+description=[*]Не больше 256 px. Интерфейс, карта и газеты не затрагиваются.
+description=[*]Полупрозрачные части больше не темнеют при уменьшении.
+description=[*]Одна настройка, доступная с геймпада: отключить предел 256 px.
+description=[/list]
+description=[b]Требует:[/b] ZombieBuddy. При первом запуске он попросит одобрить JAR этого мода.
+tags=Build 42;Multiplayer;Misc
+visibility=public
