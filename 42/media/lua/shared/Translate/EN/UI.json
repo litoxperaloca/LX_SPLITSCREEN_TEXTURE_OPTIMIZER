@@ -1,0 +1,6 @@
+{
+    "UI_LXTO_name": "LX Texture Optimizer",
+    "UI_LXTO_cap": "Limit textures to 256 px",
+    "UI_LXTO_desc": "People, clothes, objects and vehicles. Off: the game's own texture size settings are used. Restart the game to apply.",
+    "UI_LXTO_no_java": "Not working: ZombieBuddy did not load the Java part. Allow it when the game starts."
+}

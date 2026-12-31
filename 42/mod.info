@@ -1,0 +1,13 @@
+name=LX Split-Screen Texture Optimizer [B42]
+id=LX_SPLITSCREEN_TEXTURE_OPTIMIZER
+author=litoxperaloca
+description=[EN] Less video memory and fewer stutters while textures load, made for two players on one PC. People, clothes, objects and vehicles use textures of at most 256 px. The game shrinks them on its main thread, which freezes both halves of the screen; this does it on the threads that read the files. It also fixes a game bug that darkens see-through parts, such as mesh and dirt, when a texture is shrunk. No list of names: it follows the marks the game itself puts, so it works with any mod. One option, in Options - Mods, usable with a controller: turn off the 256 px limit and follow the game's own setting. Nothing runs per frame. Based on the idea of Texture Optimizer 256 by FearZel; it uses none of its code and does not need it.
+description=<LINE>
+description=[ES] Menos memoria de video y menos tirones al cargar texturas, pensado para dos jugadores en la misma PC. Personas, ropa, objetos y vehículos usan texturas de 256 px como máximo. El juego las achica en su hilo principal, y eso congela las dos mitades de la pantalla; acá se hace en los hilos que leen los archivos. También corrige un error del juego que oscurece lo semitransparente, como mallas y suciedad, al achicar una textura. Sin lista de nombres: sigue las marcas que pone el propio juego, así que sirve con cualquier mod. Una sola opción, en Opciones - Mods, que se maneja con mando: apagar el tope de 256 px y seguir el ajuste del juego. No corre nada por cuadro. Basado en la idea de Texture Optimizer 256, de FearZel; no usa nada de su código ni lo necesita.
+modversion=0.1.0
+versionMin=42.23
+require=\ZombieBuddy
+loadModAfter=\ZombieBuddy,\FearZelTextureCap256
+javaJarFile=media/java/LXTextureOptimizer.jar
+javaPkgName=lx.textures
+ZBVersionMin=2.3.0
