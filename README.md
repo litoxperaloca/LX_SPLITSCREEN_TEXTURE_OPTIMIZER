@@ -1,61 +1,147 @@
-# LX Split-Screen Texture Optimizer [B42]
+<p align="center"><a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_TEXTURE_OPTIMIZER"><img src=".github/img/portada.en.jpg" alt="Texture Optimizer. A car shows up and the screen doesn’t freeze." width="100%"></a></p>
 
-`Project Zomboid B42.23+` · `v0.1.0` · `CC0`
+<p align="center">
+  <a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_TEXTURE_OPTIMIZER/archive/refs/heads/main.zip"><img src=".github/img/b-zip.en.svg" alt="Download ZIP"></a>
+  <a href="#mods"><img src=".github/img/b-todos.en.svg" alt="All LX mods"></a>
+</p>
 
-![LX Split-Screen Texture Optimizer](42/poster.png)
+<div align="center">
 
-[English](#english) · [Español](#español)
+**English** · [Español](README.es.md) · [Русский](README.ru.md)
 
-## English
+`Project Zomboid B42.23+` · `v0.1.0` · `CC0` · [What's new](CHANGELOG.md)
 
-Fewer stutters while textures load, and less video memory, made for two players on one PC. People, clothes, objects and vehicles use textures of at most 256 px.
+</div>
 
-- The game shrinks textures on its main thread, up to 16 in one frame, and both halves of the screen freeze. This does it on the threads that read the files. With 400 textures requested at once, the main thread went from about 3.3 s of CPU to almost none.
-- The game darkens see-through parts when it shrinks a texture. This keeps their color.
-- It follows the marks the game itself puts on each texture, so it works with any mod. If a game update changes something it needs, the game shrinks the textures as usual.
-- One option, usable with a controller: **Options → Mods → LX Texture Optimizer → Limit textures to 256 px**. Restart to apply.
+# LX Split-Screen Texture Optimizer
 
-It does not raise FPS in a fight with many zombies. It needs [ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853), which asks for permission the first time. Based on the idea of [Texture Optimizer 256](https://steamcommunity.com/sharedfiles/filedetails/?id=3864246296) by FearZel; it uses none of its code, and only one of the two should be enabled. Tested outside the game only, so far.
+Fewer stutters while textures load, and less video memory, for modest PCs. Made for two players on one PC, and it works the same for one.
 
-## Español
+<table>
+  <tr>
+    <td width="33%" valign="top">People, clothes and vehicles use textures of 256 px at most.</td>
+    <td width="33%" valign="top">It shrinks them off the game’s main thread.</td>
+    <td width="33%" valign="top">Works with any mod, no lists.</td>
+  </tr>
+</table>
 
-Menos memoria de video y menos tirones al cargar texturas, pensado para dos jugadores en la misma PC. Personas, ropa, objetos y vehículos usan texturas de 256 px como máximo. Necesita [ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853), que pide permiso la primera vez que se abre el juego.
+> [!NOTE]
+> **Early version.** Tested only outside the game and without a graphics card: 400 textures compared pixel by pixel with the game’s own result. It still needs a real game: how see-through clothes look and how much the stutters drop.
 
-Parte de la idea de [Texture Optimizer 256](https://steamcommunity.com/sharedfiles/filedetails/?id=3864246296), de FearZel. No usa nada de su código ni lo necesita: conviene dejar activo solo uno de los dos. Si están los dos, funcionan, pero el original sigue limitando a 256 aunque se apague la opción de este.
+<h3><img src=".github/img/t-hace.en.svg" alt="What it does" width="100%"></h3>
 
-## Qué cambia
+- **No more freezing while textures shrink.** The game shrinks the textures of people, clothes, objects and vehicles on its main thread, and that freezes both halves of the screen. This does it on the threads that read the files.
+- **At most 256 px.** For people, clothes, objects and vehicles. The interface, the map and the newspapers are not touched.
+- **See-through parts keep their color.** The game darkens mesh, stockings and dirt when it shrinks a texture. Fixed.
+- **Works with any mod.** It follows the marks the game itself puts on each texture. No list of names.
+- **Nothing runs per frame.** Only when a texture is loaded.
+- **One option, usable with a controller.** Options - Mods: turn off the 256 px limit and use the sizes you chose in the game. The stutter fix stays on.
 
-| | Juego en 256 px, o el original | Este mod |
+### What changes
+
+| | The game at 256 px, or Texture Optimizer 256 | This mod |
 |---|---|---|
-| Dónde se achica | En el hilo principal, hasta 16 texturas en un cuadro: se congelan las dos mitades | En los hilos que leen los archivos |
-| Color de lo semitransparente | Más oscuro que en la textura sin achicar | Igual que en la textura sin achicar |
-| Qué texturas | El original suma una lista fija de 13.803 nombres | Las que el propio juego marca como modelo o vehículo, de cualquier mod |
-| Si el juego se actualiza | El original se apaga | Sigue; si algo no encaja, las achica el juego como siempre |
+| **Where it shrinks** | On the main thread, up to 16 textures in one frame: both halves freeze | On the threads that read the files |
+| **Color of see-through parts** | Darker than in the full-size texture | Same as in the full-size texture |
+| **Which textures** | Texture Optimizer 256 adds a fixed list of 13,803 names | The ones the game itself marks as model or vehicle, from any mod |
+| **If the game updates** | Texture Optimizer 256 switches off | It keeps going; if something does not fit, the game shrinks them as usual |
 
-La interfaz, el mapa y los periódicos no se tocan. Las dos vistas comparten las mismas texturas: jugar de a dos no las duplica.
+With 400 textures requested at once, the main thread went from about 3.3 s of CPU to almost none. Both views share the same textures: playing together does not double them.
 
-## La opción
+<h3><img src=".github/img/t-instalar.en.svg" alt="Installing" width="100%"></h3>
 
-**Opciones → Mods → LX Texture Optimizer → Limitar las texturas a 256 px.** Se maneja con mando. Apagada, valen los tamaños elegidos en el juego y se siguen achicando sin trabar. Se aplica al reiniciar.
+**Needs:** [ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853).
 
-## Cómo está hecho
+1. **Get the ZIP.** It is not on Steam yet: [download it here](https://github.com/litoxperaloca/LX_SPLITSCREEN_TEXTURE_OPTIMIZER/archive/refs/heads/main.zip), unzip it and copy the folder to your mods, as explained below. On Steam, subscribe to [ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853).
+2. **Put LX below.** Under **Mods** in the main menu, enable them all and keep this one after ZombieBuddy. `mod.info` already declares it. Enabling it once covers every player. Saves keep their own list: change it there too.
+3. **Say yes to ZombieBuddy.** The first time, it asks whether it can load the Java part of this mod. That is normal: until you approve it, nothing is loaded.
 
-- `Patches.java`: tres enganches de ZombieBuddy. Ninguno corre por cuadro, solo al cargar una textura.
-- `Loading.java`: el límite, qué texturas lo llevan y el aviso en `console.txt` (`[LX_TEXTURE_OPTIMIZER]`).
-- `Smaller.java`: achica con las mismas cuentas que el juego, sin armar los tamaños que no se usan.
-- `LXTO_Options.lua`: la opción. `Translate/*/UI.json` sale de `textos.json`.
+<details>
+<summary><b>Installing by hand</b></summary>
 
-## Probar
+1. Download [the ZIP](https://github.com/litoxperaloca/LX_SPLITSCREEN_TEXTURE_OPTIMIZER/archive/refs/heads/main.zip) and unzip it.
+2. Rename the folder `LX_SPLITSCREEN_TEXTURE_OPTIMIZER-main` to `LX_SPLITSCREEN_TEXTURE_OPTIMIZER` and copy it into your mods folder:
+   - Windows: `C:\Users\<you>\Zomboid\mods\`
+   - Linux: `~/Zomboid/mods/`
+   - macOS: `~/Library/Application Support/Zomboid/mods/`
+3. The result must be `...\Zomboid\mods\LX_SPLITSCREEN_TEXTURE_OPTIMIZER\42\mod.info`. Start the game, open **Mods** and enable it.
 
-Desde `_claude_work`:
+</details>
 
-    bash scripts/build_javamod.sh LX_SPLITSCREEN_TEXTURE_OPTIMIZER
-    bash scripts/test_texture_optimizer.sh "tope -" "sintope -" "tope original"
+<h3><img src=".github/img/t-opciones.en.svg" alt="Options" width="100%"></h3>
 
-Usa el cargador real del juego y compara 400 texturas de la instalación, píxel por píxel, con lo que haría el juego.
+**Options → Mods → LX Texture Optimizer → Limit textures to 256 px.** Usable with a controller. Switched off, the sizes you chose in the game apply, and they still shrink without freezing. Restart to apply.
 
-## Límites
+### Known limits
 
-- Probado solo fuera del juego y sin placa de video. Falta verlo en partida: cómo quedan las prendas semitransparentes y cuánto bajan los tirones.
-- Una textura muy grande también baja a 256: los helicópteros de 4096x2048 quedan en 256x128, igual que con el juego en 256.
-- Las texturas que ya están en la placa no cambian de tamaño hasta reiniciar.
+- It does not raise FPS in a fight with many zombies. It removes the stutter when a new vehicle or outfit shows up.
+- A very large texture also drops to 256: 4096x2048 helicopters end up at 256x128, the same as with the game at 256.
+- Textures already on the graphics card do not change size until you restart.
+
+<a name="mods"></a>
+
+<h3><img src=".github/img/t-suite.en.svg" alt="More mods for two" width="100%"></h3>
+
+**Mods ask for “the player”. Player 1 always answers.** Split-screen is the mode that carries the most bugs in stable B42, and the mods worth playing with are built for singleplayer or online. On a gamepad it is worse: the new aiming will not even let you shoot a zombie on the ground. The LX mods close that gap. Each one stands alone: install only what you need.
+
+<p align="center">
+<a href="https://github.com/litoxperaloca/LX_SplitAim"><img src=".github/img/m-split-aim.jpg" alt="Split Aim. Hit the one crawling at your feet again." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_BanditsSplit"><img src=".github/img/m-bandits-split.jpg" alt="Bandits Split. Bandits finally know there are two of you." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_Extraction_mode_Splitscreen_gamepad"><img src=".github/img/m-extraction.jpg" alt="Extraction Mode. Two go in. Two come out." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_ALifeSplit"><img src=".github/img/m-a-life-split.jpg" alt="A-Life Split. NPCs see both of you. And act on it." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_CoopFixes"><img src=".github/img/m-coop-fixes.jpg" alt="Co-op Fixes. The one to install first." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_HeliPackSplit"><img src=".github/img/m-heli-pack.jpg" alt="Heli Pack Split. Player 2 gets to fly too." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_JOYRIDE"><img src=".github/img/m-joyride.jpg" alt="Joyride Split. One drives. The other shoots from the roof." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_CONTEXTMENU_BUILDING"><img src=".github/img/m-quick-build.jpg" alt="Quick Build. Build without opening the giant window." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_WELCOME_PACKAGE"><img src=".github/img/m-starter-kit.jpg" alt="Starter Kit. Shotgun, machete and backpack from minute one." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_SKILLS_IMPROVE"><img src=".github/img/m-skills-boost.jpg" alt="Skills Boost. Start fighting, not grinding." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_NextGenNPCSplit"><img src=".github/img/m-nextgen-npc.jpg" alt="NextGen NPC Split. Amy cooks for both of you." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_GAMEPAD_ReviveFriend"><img src=".github/img/m-revive-friend.jpg" alt="Revive Friend Split. One button to get your friend back up." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_GAMEPAD_YoTeLlevo"><img src=".github/img/m-yo-te-llevo.jpg" alt="Yo Te Llevo Split. Leg wound? Get on my shoulder." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_GAMEPAD_LAST_HOSPITAL"><img src=".github/img/m-last-hospital.jpg" alt="Last Hospital Split. One story, told to both of you." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_TheodoreSplit"><img src=".github/img/m-theodore.jpg" alt="Theodore Split. Your son finally sees both of you." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_NPCBasesSplit"><img src=".github/img/m-npc-bases.jpg" alt="NPC Bases Split. The map keeps filling up as you travel." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_HydeCoSplit"><img src=".github/img/m-underground.jpg" alt="Knox Underground Split. Go down together. One mask each." width="15%"></a>
+<img src=".github/img/m-texture-optimizer-aca.jpg" alt="Texture Optimizer. A car shows up and the screen doesn’t freeze." width="15%">
+</p>
+
+<details>
+<summary><b>What each one does</b></summary>
+
+- [LX Split Aim](https://github.com/litoxperaloca/LX_SplitAim). Hit the one crawling at your feet again.
+- [LX Bandits Split-Screen Fix](https://github.com/litoxperaloca/LX_BanditsSplit). Bandits finally know there are two of you.
+- [LX Extraction Mode Split-Screen + Gamepad](https://github.com/litoxperaloca/LX_Extraction_mode_Splitscreen_gamepad). Two go in. Two come out.
+- [LX A-Life Split-Screen Fix](https://github.com/litoxperaloca/LX_ALifeSplit). NPCs see both of you. And act on it.
+- [LX Coop Fixes](https://github.com/litoxperaloca/LX_CoopFixes). The one to install first.
+- [LX Heli Pack Split-Screen Fix](https://github.com/litoxperaloca/LX_HeliPackSplit). Player 2 gets to fly too.
+- [LX Joyride Split-Screen + Gamepad](https://github.com/litoxperaloca/LX_SPLITSCREEN_JOYRIDE). One drives. The other shoots from the roof.
+- [LX Split-Screen Quick Build](https://github.com/litoxperaloca/LX_SPLITSCREEN_CONTEXTMENU_BUILDING). Build without opening the giant window.
+- [LX Split-Screen Welcome Package](https://github.com/litoxperaloca/LX_SPLITSCREEN_WELCOME_PACKAGE). Shotgun, machete and backpack from minute one.
+- [LX Split-Screen Skills Boost](https://github.com/litoxperaloca/LX_SPLITSCREEN_SKILLS_IMPROVE). Start fighting, not grinding.
+- [LX NextGen NPC Split-Screen + Gamepad](https://github.com/litoxperaloca/LX_NextGenNPCSplit). Amy cooks for both of you.
+- [LX Revive Friend Split-Screen + Gamepad](https://github.com/litoxperaloca/LX_SPLITSCREEN_GAMEPAD_ReviveFriend). One button to get your friend back up.
+- [LX Yo Te Llevo Split-Screen + Gamepad](https://github.com/litoxperaloca/LX_SPLITSCREEN_GAMEPAD_YoTeLlevo). Leg wound? Get on my shoulder.
+- [LX Last Hospital Split-Screen + Gamepad](https://github.com/litoxperaloca/LX_SPLITSCREEN_GAMEPAD_LAST_HOSPITAL). One story, told to both of you.
+- [LX Theodore Split-Screen Fix](https://github.com/litoxperaloca/LX_TheodoreSplit). Your son finally sees both of you.
+- [LX NPC Bases Split-Screen Fix](https://github.com/litoxperaloca/LX_NPCBasesSplit). The map keeps filling up as you travel.
+- [LX HydeCo Underground Split-Screen Fix](https://github.com/litoxperaloca/LX_HydeCoSplit). Go down together. One mask each.
+
+</details>
+
+Found a bug? [Tell me here](https://github.com/litoxperaloca/LX_SPLITSCREEN_TEXTURE_OPTIMIZER/issues) and attach the end of your `console.txt` file.
+
+If these mods made your co-op run work, you can buy me a coffee.
+
+<a href="https://ko-fi.com/T2O829VMQJ"><img src=".github/img/b-cafe.en.svg" alt="Buy me a coffee"></a>
+
+### Credits
+
+Based on the idea of [Texture Optimizer 256](https://steamcommunity.com/sharedfiles/filedetails/?id=3864246296) by FearZel. It uses none of its code and does not need it: enable only one of the two. With both on they work, but the original keeps limiting to 256 even if you switch this option off.
+
+### License
+
+**CC0 1.0 Universal**, public domain. Do whatever you want with it: copy it, change it, put it in a modpack, publish it, sell it. No permission needed, no credit required (though it is always welcome). See [`LICENSE`](LICENSE).
+
+How it is built, for anyone reading the code: [in Spanish](README.es.md).
+
+<p align="center"><sub>Mods made by <a href="https://github.com/litoxperaloca">litoxperaloca</a>, not affiliated with The Indie Stone. Project Zomboid is theirs, and each original mod belongs to its author.</sub></p>
